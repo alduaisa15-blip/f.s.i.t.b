@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>منصة صرف – نظام متقدم</title>
+<style>
+:root{--main:#0f766e;--dark:#064e3b;--bg:#f1f5f9;--card:#fff;--accent:#f59e0b}
+body{margin:0;font-family:"Segoe UI",Tahoma;background:var(--bg);display:flex}
+header{position:fixed;top:0;right:0;left:0;height:60px;background:linear-gradient(90deg,var(--dark),var(--main));color:#fff;padding:0 20px;display:flex;align-items:center;justify-content:space-between;z-index:1000;box-shadow:0 2px 10px rgba(0,0,0,.1)}
+.sidebar{position:fixed;top:60px;right:0;width:220px;background:#fff;height:100%;box-shadow:-2px 0 10px rgba(0,0,0,.05);padding-top:20px;display:flex;flex-direction:column;gap:10px}
+.sidebar button{padding:12px 16px;border:none;background:none;text-align:right;font-size:14px;cursor:pointer;border-radius:8px;color:#064e3b;font-weight:600}
+.sidebar button:hover{background:var(--bg)}
+.sidebar .active{background:var(--main);color:#fff}
+.container{margin-right:240px;padding:80px 20px;width:100%}
+.card{background:var(--card);border-radius:16px;padding:24px;box-shadow:0 10px 25px rgba(0,0,0,.08);margin-bottom:20px}
+h2{color:var(--main);margin-top:0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+label{font-size:13px;font-weight:600}
+input,select{padding:10px;border-radius:10px;border:1px solid #e5e7eb;width:100%}
+button.primary{padding:10px 16px;border:none;border-radius:12px;cursor:pointer;font-weight:600;background:var(--main);color:#fff}
+button.secondary{padding:10px 16px;border:none;border-radius:12px;cursor:pointer;font-weight:600;background:#e5e7eb}
+.hidden{display:none}
+footer{text-align:center;font-size:12px;color:#64748b;margin-top:40px;margin-right:240px}
+table{width:100%;border-collapse:collapse}
+table,th,td{border:1px solid #e5e7eb}
+th,td{padding:10px;text-align:right}
+th{background:var(--main);color:#fff}
+.status-pending{background:#fcd34d}
+.status-approved{background:#10b981;color:#fff}
+.status-rejected{background:#ef4444;color:#fff}
+</style>
+</head>
+<body>
+<header>
+<span>منصة صرف</span>
+<button class="secondary" onclick="logout()">تسجيل الخروج</button>
+<button class="secondary" onclick="adminLogin()">تسجيل دخول المدير</button>
+</header>
+
+<!-- الشريط الجانبي للمدير -->
+<div class="sidebar hidden" id="sidebar">
+<button class="active" onclick="showSection('entry')">🧾 إدخال الصرف</button>
+<button onclick="showSection('daily')">📊 العمليات اليومية</button>
+<button onclick="showSection('monthly')">📊 العمليات الشهرية</button>
+<button onclick="showSection('yearly')">📊 العمليات السنوية</button>
+<button onclick="showSection('achievement')">🏆 تقرير الإنجاز</button>
+</div>
+
+<div class="container" id="mainContent">
+
+<!-- إدخال الصرف -->
+<div id="entry" class="section">
+<div class="card">
+<h2>🧾 إدخال أمر الصرف</h2>
+<div class="grid">
+<div><label>تاريخ الصرف ميلادي *</label><input type="date" id="g"></div>
+<div><label>تاريخ الصرف هجري *</label><input id="h" readonly></div>
+<div><label>رقم أمر الصرف *</label><input id="orderNo" readonly></div>
+<div><label>المجال</label><select id="field"><option>طرق</option><option>مياة</option><option>بنية تحتية</option><option>زراعة</option></select></div>
+<div><label>البرنامج</label><select id="program"><option>مبادرات</option><option>دعم مساهمات</option><option>تدخل مباشر</option></select></div>
+<div><label>المرحلة</label><select id="phase"><option>الاولى</option><option>الثانية</option><option>ملحق الثانية - بني مطر</option><option>الثالثة</option></select></div>
+<div><label>المديرية</label><select id="district"><option>بني مطر</option><option>الحيمة الداخلية</option><option>الحيمة الخارجية</option><option>مناخة</option><option>صعفان</option><option>همدان</option><option>بني حشيش</option><option>سنحان</option><option>ارحب</option><option>بني ضبيان</option><option>خولان</option><option>الحصن</option><option>بلاد الروس</option><option>الطيال</option><option>جحانة</option><option>نهم</option><option>صنعاء الجديدة</option></select></div>
+<div><label>اسم المشروع *</label><input id="project"></div>
+<div><label>دفعة الصرف</label><select id="batch"><option>الأولى</option><option>الثانية</option><option>الثالثة</option><option>الرابعة</option><option>الخامسة</option><option>السادسة</option><option>السابعة</option><option>الثامنة</option><option>التاسعة</option><option>العاشرة</option><option>الحادي عشر</option><option>الثاني عشر</option></select></div>
+<div><label>اسم المخزن</label><select id="store"><option>اتلنتك</option><option>حبيش</option><option>الامان</option><option>التعاون</option><option>السياغي</option><option>المحيط</option><option>الوفاء</option><option>اليتيم</option><option>حقول المشرق</option><option>مسيب</option><option>صندوق التحسين</option><option>ديوان المحافظة</option></select></div>
+<div><label>اسم المستلم *</label><input></div>
+<div><label>هاتف المستلم *</label><input></div>
+<div><label>صفة المستلم *</label><input></div>
+<div><label>الكمية المنصرفة *</label><input type="number" id="q"></div>
+<div><label>سعر اللتر *</label><input type="number" id="p"></div>
+<div><label>الكمية المتبقية في المحطة *</label><input type="number"></div>
+<div><label>صورة أمر الصرف *</label><input type="file"></div>
+<div><label>طلب الصرف *</label><input type="file"></div>
+<div><label>محضر تعهد واستلام *</label><input type="file"></div>
+<div><label>بطاقة شخصية *</label><input type="file"></div>
+</div>
+<button class="primary" onclick="submitForm()">إرسال للاعتماد</button>
+</div>
+</div>
+
+<!-- التقارير -->
+<div id="daily" class="section hidden"><div class="card"><h2>📊 العمليات اليومية</h2><table><thead><tr><th>رقم الأمر</th><th>التاريخ</th><th>المشروع</th><th>الكمية</th><th>الحالة</th></tr></thead><tbody id="dailyTable"></tbody></table></div></div>
+<div id="monthly" class="section hidden"><div class="card"><h2>📊 العمليات الشهرية</h2><table><thead><tr><th>رقم الأمر</th><th>التاريخ</th><th>المشروع</th><th>الكمية</th><th>الحالة</th></tr></thead><tbody id="monthlyTable"></tbody></table></div></div>
+<div id="yearly" class="section hidden"><div class="card"><h2>📊 العمليات السنوية</h2><table><thead><tr><th>رقم الأمر</th><th>التاريخ</th><th>المشروع</th><th>الكمية</th><th>الحالة</th></tr></thead><tbody id="yearlyTable"></tbody></table></div></div>
+<div id="achievement" class="section hidden"><div class="card"><h2>🏆 تقرير الإنجاز</h2><table><thead><tr><th>المشروع</th><th>المرحلة</th><th>نسبة الإنجاز</th></tr></thead><tbody id="achievementTable"></tbody></table></div></div>
+
+</div>
+<footer>© F.S.I.T.B. جميع الحقوق محفوظة</footer>
+
+<script>
+let entries=[];
+function showSection(id){document.querySelectorAll('.section').forEach(s=>s.classList.add('hidden'));document.getElementById(id).classList.remove('hidden');document.querySelectorAll('.sidebar button').forEach(b=>b.classList.remove('active'));document.querySelector(`[onclick="showSection('${id}')"]`).classList.add('active');}
+function generateOrderNo(){const n=Number(localStorage.getItem('orderCounter')||0)+1;localStorage.setItem('orderCounter',n);orderNo.value='ORD-'+String(n).padStart(5,'0');}
+g.onchange=()=>h.value=new Intl.DateTimeFormat('ar-SA-u-ca-islamic').format(new Date(g.value));
+function submitForm(){const order={orderNo:orderNo.value,date:g.value,project:project.value,quantity:q.value,status:'Pending'};entries.push(order);alert('تم إرسال أمر الصرف وبانتظار اعتماد المشرف');generateOrderNo();}
+function logout(){location.reload();}
+function adminLogin(){const u=prompt('اسم المستخدم');const p=prompt('الرمز السري');if(u==='spear' && p==='0022'){alert('تم تسجيل دخول المدير');document.getElementById('sidebar').classList.remove('hidden');populateReports();}else{alert('اسم المستخدم أو الرمز غير صحيح');}}
+function populateReports(){const daily=document.getElementById('dailyTable');const monthly=document.getElementById('monthlyTable');const yearly=document.getElementById('yearlyTable');const achievement=document.getElementById('achievementTable');daily.innerHTML='';monthly.innerHTML='';yearly.innerHTML='';achievement.innerHTML='';entries.forEach(e=>{daily.innerHTML+=`<tr><td>${e.orderNo}</td><td>${e.date}</td><td>${e.project}</td><td>${e.quantity}</td><td class='status-pending'>${e.status}</td></tr>`;monthly.innerHTML+=`<tr><td>${e.orderNo}</td><td>${e.date}</td><td>${e.project}</td><td>${e.quantity}</td><td class='status-pending'>${e.status}</td></tr>`;yearly.innerHTML+=`<tr><td>${e.orderNo}</td><td>${e.date}</td><td>${e.project}</td><td>${e.quantity}</td><td class='status-pending'>${e.status}</td></tr>`;achievement.innerHTML+=`<tr><td>${e.project}</td><td>--</td><td>50%</td></tr>`;});}
+window.onload=generateOrderNo;
+</script>
+</body>
+</html>
